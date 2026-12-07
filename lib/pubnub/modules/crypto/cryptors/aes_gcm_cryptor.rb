@@ -49,7 +49,10 @@ module Pubnub
         cipher.auth_tag = tag
         cipher.auth_data = ''.b
 
-        decrypted = cipher.update(ciphertext)
+        # Ruby 3.0 OpenSSL raises ArgumentError from #update when the
+        # ciphertext is empty. #final still checks the authentication tag.
+        decrypted = ''.b
+        decrypted << cipher.update(ciphertext) unless ciphertext.empty?
         decrypted << cipher.final
         decrypted
       rescue StandardError
