@@ -11,7 +11,8 @@ module Pubnub
       # Data <i>encryption</i> and <i>decryption</i> will be done by default
       # using the <i>AesCbcCryptor</i>. In addition to the <i>AesCbcCryptor</i>
       # for data <i>decryption</i>, the <i>LegacyCryptor</i> will be registered
-      # for backward-compatibility.
+      # for backward-compatibility, and the decrypt-only <i>AesGcmCryptor</i>
+      # (<i>ACGM</i>) will be registered.
       #
       # @param cipher_key [String] Key for data encryption and decryption.
       # @param use_random_iv [Boolean] Whether random IV should be used for data
@@ -25,16 +26,20 @@ module Pubnub
           }
         end
 
-        CryptoModule.new AesCbcCryptor.new(cipher_key), [LegacyCryptor.new(cipher_key, use_random_iv)]
+        CryptoModule.new AesCbcCryptor.new(cipher_key), [
+          LegacyCryptor.new(cipher_key, use_random_iv),
+          AesGcmCryptor.new(cipher_key)
+        ]
       end
 
       # Legacy AES-CBC cryptor based module.
       #
       # Data <i>encryption</i> and <i>decryption</i> will be done by default
-      # using the <i>LegacyCrypto</i>. In addition to the <i>LegacyCrypto</i>
+      # using the <i>LegacyCryptor</i>. In addition to the <i>LegacyCryptor</i>
       # for data <i>decryption</i>, the <i>AesCbcCryptor</i> will be registered
       # for future-compatibility (which will help with gradual application
-      # updates).
+      # updates), and the decrypt-only <i>AesGcmCryptor</i> (<i>ACGM</i>) will
+      # be registered.
       #
       # @param cipher_key [String] Key for data encryption and decryption.
       # @param use_random_iv [Boolean] Whether random IV should be used for data
@@ -48,7 +53,10 @@ module Pubnub
           }
         end
 
-        CryptoModule.new LegacyCryptor.new(cipher_key, use_random_iv), [AesCbcCryptor.new(cipher_key)]
+        CryptoModule.new LegacyCryptor.new(cipher_key, use_random_iv), [
+          AesCbcCryptor.new(cipher_key),
+          AesGcmCryptor.new(cipher_key)
+        ]
       end
 
       # Create crypto module.
