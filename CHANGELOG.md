@@ -1,3 +1,9 @@
+## v6.3.0
+December 08 2026
+
+#### Added
+- Support for AES-256-GCM payload decryption in crypto module.
+
 ## v6.2.1
 November 23 2026
 

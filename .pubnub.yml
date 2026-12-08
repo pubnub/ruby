@@ -1,6 +1,11 @@
 ---
-version: "6.2.1"
+version: "6.3.0"
 changelog:
+  - date: 2026-12-08
+    version: v6.3.0
+    changes:
+      - type: feature
+        text: "Support for AES-256-GCM payload decryption in crypto module."
   - date: 2026-11-23
     version: v6.2.1
     changes:
@@ -666,7 +671,7 @@ sdks:
                     - x86-64
           - distribution-type: package
             distribution-repository: RubyGems
-            package-name: pubnub-6.2.1.gem
+            package-name: pubnub-6.3.0.gem
             location: https://rubygems.org/gems/pubnub
             requires:
               - name: addressable
@@ -771,8 +776,8 @@ sdks:
                     - x86-64
           - distribution-type: library
             distribution-repository: GitHub release
-            package-name: pubnub-6.2.1.gem
-            location: https://github.com/pubnub/ruby/releases/download/v6.2.1/pubnub-6.2.1.gem
+            package-name: pubnub-6.3.0.gem
+            location: https://github.com/pubnub/ruby/releases/download/v6.3.0/pubnub-6.3.0.gem
             requires:
               - name: addressable
                 min-version: 2.0.0
