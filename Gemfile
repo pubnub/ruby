@@ -11,7 +11,7 @@ group :test do
   gem 'standard'
   gem 'simplecov', '>= 0.21.2', require: false
   gem 'vcr', '>= 6.4'
-  gem 'webmock', '>= 3.14'
+  gem 'webmock', '>= 3.25.0'
   gem 'cucumber'
 end
 
