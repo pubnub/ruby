@@ -28,8 +28,8 @@ module Pubnub
       def validate_channel_or_channels!
         error_message = nil
         if @include_message_actions
-          error_message = ":channels can't be used with :include_custom_message_type set to 'true'" unless @channels.nil?
-          error_message = ":channel is required with :include_custom_message_type set to 'true'" if @channel.nil?
+          error_message = ':channel is required with :include_message_actions' if @channel.nil?
+          error_message = ':include_message_actions requires :channel instead of :channels' unless @channels.nil?
         elsif @channels.nil? || @channels.empty?
           error_message = ':channels is required for fetch message event'
         end
