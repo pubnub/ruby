@@ -29,7 +29,7 @@ module Pubnub
         options.delete :channel
       end
 
-      maximum = @include_message_actions || @channels&.size == 1 ? 100 : 25
+      maximum = !@include_message_actions && @channels&.size == 1 ? 100 : 25
       @max = [options[:max], maximum].min unless options[:max].nil?
 
       @event = current_operation
