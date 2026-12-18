@@ -13,6 +13,33 @@ describe Pubnub::FetchMessages do
       )
     end
 
+    context 'when setting the per-channel message limit' do
+      def request_max(options)
+        event = described_class.new(options, @pubnub)
+        URI.decode_www_form(event.uri.query).to_h['max']
+      end
+
+      it 'caps requests with message actions at 25' do
+        expect(request_max(channel: 'channel-1', include_message_actions: true, max: 50)).to eq('25')
+      end
+
+      it 'preserves smaller limits with message actions' do
+        expect(request_max(channel: 'channel-1', include_message_actions: true, max: 10)).to eq('10')
+      end
+
+      it 'leaves the default to the service when max is omitted' do
+        expect(request_max(channel: 'channel-1', include_message_actions: true)).to be_nil
+      end
+
+      it 'caps single-channel requests without message actions at 100' do
+        expect(request_max(channel: 'channel-1', max: 150)).to eq('100')
+      end
+
+      it 'caps multi-channel requests at 25' do
+        expect(request_max(channels: %w[channel-1 channel-2], max: 50)).to eq('25')
+      end
+    end
+
     it 'should not crash with secret key' do
       pubnub_sec = Pubnub::Client.new(
         subscribe_key: "sub-a-mock-key",
