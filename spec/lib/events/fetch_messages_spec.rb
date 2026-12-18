@@ -63,10 +63,19 @@ describe Pubnub::FetchMessages do
       end
     end
 
-    it 'use channel when channel is missing' do
-      VCR.use_cassette("lib/events/fetch_messages_with_actions_no_channel_error", record: :once) do
-        expect { @pubnub.fetch_messages(include_message_actions: true).value }.to raise_error(Pubnub::ArgumentError)
-      end
+    it 'names the required channel when fetching message actions' do
+      expect { @pubnub.fetch_messages(include_message_actions: true).value }
+        .to raise_error(Pubnub::ArgumentError, /:channel is required with :include_message_actions/)
+    end
+
+    it 'explains how to fetch message actions when passed a channels array' do
+      expect { @pubnub.fetch_messages(channels: ['room'], include_message_actions: true).value }
+        .to raise_error(Pubnub::ArgumentError, /:include_message_actions requires :channel instead of :channels/)
+    end
+
+    it 'rejects a channels array even if a single channel is also set for message actions' do
+      expect { @pubnub.fetch_messages(channel: 'room', channels: ['other'], include_message_actions: true).value }
+        .to raise_error(Pubnub::ArgumentError, /:include_message_actions requires :channel instead of :channels/)
     end
 
     it 'raise exception when channels is missing' do
